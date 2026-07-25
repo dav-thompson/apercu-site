@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — Aperçu</title>
-  <meta name="description" content="Aperçu helps AI-enabled teams and their agents understand which security risks matter to their actual tech stack — turning noisy public signals into source-backed alerts, recommended remediations, and action.">
+  <meta name="description" content="Aperçu helps AI-enabled teams and their agents understand which security risks matter to their actual tech stack — turning noisy public signals into source-backed intel, recommended remediations, and action.">
 
   <meta property="og:title" content="About — Aperçu">
-  <meta property="og:description" content="Why we're building a security intel harness tuned to your tech stack.">
+  <meta property="og:description" content="Why we're building a security intel harness that works your declared stack like a GRC analyst.">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,11 +66,11 @@
     <section class="about-hero">
       <div class="container container--narrow">
         <span class="eyebrow eyebrow--signal">About</span>
-        <h1 class="about-hero__title">Less intelligence. Correctly aimed.</h1>
+        <h1 class="about-hero__title">A GRC analyst for your security team.</h1>
         <p class="about-hero__intro">
           Aperçu helps AI-enabled teams and their agents understand which security risks
           matter to their actual tech stack — turning noisy public signals into
-          source-backed alerts, recommended remediations, and action.
+          source-backed intel, recommended remediations, and action.
         </p>
       </div>
     </section>
@@ -84,20 +84,25 @@
             <h2 class="about-section__title">Why we're building it</h2>
             <div class="about-section__text">
               <p>
-                Public security intelligence is abundant and free. Hundreds of records a
-                week across the databases, ecosystems, and vendors any real product depends
-                on. None of it knows anything about you.
+                Most of your attack surface is somebody else's software. Half of it you
+                compiled in; half of it you signed a contract for. Public intelligence about
+                all of it is abundant and free — hundreds of records a week across the
+                databases, ecosystems, and vendors any real product depends on. None of it
+                knows anything about you.
               </p>
               <p>
                 So teams do the only rational thing available: they set a severity threshold
                 and stop reading. That filter is crude, and it fails in both directions — a
                 critical buried in a package you never call is noise, while a moderate on
                 something facing the internet is the one that shows up in the incident review.
+                And it misses the SaaS half entirely, because a vendor disclosure never arrives
+                as a package advisory.
               </p>
               <p>
-                The missing piece has never been more signal. It's the context to say which
-                signal reaches <em>this</em> codebase, running <em>these</em> versions, on
-                <em>that</em> infrastructure — and what to do about it today.
+                What's missing isn't more signal. It's the work in between — the judgment that
+                says this reaches <em>your</em> declared stack, through <em>this</em> exposure,
+                and here is the specific change that resolves it. That's a job. Most teams have
+                nobody doing it.
               </p>
             </div>
           </div>
@@ -108,14 +113,22 @@
               <li>
                 <div class="principle__title">If we can't cite it, we don't assert it.</div>
                 <p class="principle__text">
-                  Every claim in an aperçu alert links to the primary record behind it. No
+                  Every claim in an aperçu brief links to the primary record behind it. No
                   synthesized severity, no confident summaries floating free of a source.
                 </p>
               </li>
               <li>
-                <div class="principle__title">Suppression is a feature you can audit.</div>
+                <div class="principle__title">Scope is declared, not guessed.</div>
                 <p class="principle__text">
-                  Everything filtered out stays queryable with the reason attached. A quiet
+                  You and your agents say what the project is and what it depends on — the open
+                  source and the SaaS both. Inference gets scope wrong in both directions, and
+                  the things that matter most were never in a lockfile.
+                </p>
+              </li>
+              <li>
+                <div class="principle__title">Rulings are a feature you can audit.</div>
+                <p class="principle__text">
+                  Everything ruled out stays queryable with the reason attached. A quiet
                   week should be something you can prove, not something you hope for.
                 </p>
               </li>
@@ -129,7 +142,7 @@
               <li>
                 <div class="principle__title">Judgment stays with your people.</div>
                 <p class="principle__text">
-                  Aperçu removes the reading, correlating, and discarding — the hours before
+                  Aperçu removes the reading, correlating, and ruling out — the hours before
                   the decision. The decision is still yours, and the trail behind it is
                   yours to show a customer, a board, or an assessor.
                 </p>
@@ -148,8 +161,9 @@
               <p>
                 Audit teaches a specific discipline: a finding without evidence isn't a
                 finding, and a control you can't demonstrate isn't a control. That discipline
-                is the whole design of this product. It's also why the product is opinionated
-                about citations and about suppression being visible.
+                is the whole design of this product. It's also why aperçu behaves like a GRC
+                analyst rather than a feed — it takes a position, cites the record behind it,
+                and keeps the ones it ruled out.
               </p>
             </div>
             <div class="credentials-list mt-lg">
@@ -168,8 +182,9 @@
                 written up in the <a href="/notes/">notes</a>.
               </p>
               <p>
-                If you run more surface area than headcount, and especially if agents are
-                already writing and deploying your code, we'd like to point it at your stack.
+                If you carry more third-party surface than headcount, and especially if agents
+                are already writing and deploying your code, we'd like you to declare a project
+                and let us work it.
               </p>
             </div>
             <div class="about-cta">
@@ -201,7 +216,7 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — security intel, tuned to your stack</span>
+      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — a GRC analyst for your security team</span>
 
       <div class="footer__links">
         <a href="/about/" class="footer__link">About</a>

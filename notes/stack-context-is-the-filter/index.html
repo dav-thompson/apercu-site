@@ -110,25 +110,50 @@
 
         <p>
           "Context" gets used loosely, so it's worth being concrete. For a signal to be
-          filtered honestly, four questions have to be answered against real evidence
-          from your own systems:
+          filtered honestly, four questions have to be answered against what the project
+          actually is:
         </p>
 
         <ul>
-          <li><strong>Do you run it?</strong> Not "is it in the ecosystem" — is it in your lockfile, your image, your infrastructure definition?</li>
-          <li><strong>Do you run the affected version?</strong> Ranges are where most false positives live.</li>
-          <li><strong>Is the vulnerable path reachable?</strong> A dependency you import but never call into is a different risk from one your request handler sits on.</li>
+          <li><strong>Did you declare it?</strong> Not "is it in the ecosystem" — is this package or this vendor part of the stack you registered?</li>
+          <li><strong>At the affected version, or the affected integration?</strong> Version ranges are where most false positives live; for SaaS, it's which surface of the vendor you actually use.</li>
+          <li><strong>Is it reachable?</strong> A dependency you import but never call into is a different risk from one your request handler sits on.</li>
           <li><strong>Is it exposed?</strong> Reachable from the internet, from an authenticated user, or only from a developer's laptop?</li>
         </ul>
 
         <p>
           Answer those four and a hundred records collapse into two or three. That
           collapse is the entire product. Everything else aperçu does — the drafted fix,
-          the citation trail, the agent interface — is downstream of getting the filter
+          the citation trail, the agent interface — is downstream of getting the judgment
           right.
         </p>
 
-        <h2>Why the suppressed items still matter</h2>
+        <h2>Why declare instead of scan</h2>
+
+        <p>
+          The obvious objection is that a tool could work all of this out by itself: read the
+          lockfiles, walk the images, infer the stack. We tried that first, and it's wrong in
+          two ways.
+        </p>
+
+        <p>
+          It gets scope wrong in both directions — pulling in branches nobody deploys, missing
+          things that never appear in a manifest. And more importantly, the half of your
+          third-party surface that matters most isn't in a lockfile at all. Your identity
+          provider, your payment processor, your email delivery, your observability vendor:
+          you signed contracts for those, and a disclosure about any of them will never arrive
+          as a package advisory.
+        </p>
+
+        <p>
+          So declaration is explicit. You say what the project is, which open source it's built
+          on, which SaaS it's integrated with, and how it's exposed. That's reviewable in a way
+          inference never is. And because your agents are already touching dependencies and
+          vendors as they work, they can keep the declaration current — which is the only
+          reason it doesn't rot.
+        </p>
+
+        <h2>Why the ruled-out items still matter</h2>
 
         <p>
           A filter you can't inspect is just a smaller feed you trust for no reason. The
@@ -137,10 +162,10 @@
         </p>
 
         <p>
-          So suppression became a first-class output. Every signal that doesn't reach you
-          is kept with the reason it was dropped — wrong ecosystem, version already past,
-          path not reachable, component not deployed. A quiet week becomes something you
-          can demonstrate rather than something you hope for, and when the filter is
+          So the ruling became a first-class output. Every signal that doesn't reach you
+          is kept with the reason it was set aside — vendor not declared, version already
+          past, path not reachable, exposure doesn't apply. A quiet week becomes something
+          you can demonstrate rather than something you hope for, and when the judgment is
           wrong, you can find out by looking instead of by incident.
         </p>
 
@@ -163,10 +188,18 @@
         <h2>What we're building toward</h2>
 
         <p>
-          Aperçu is a harness in the plainest sense: something you wrap around your stack
-          that keeps running when nobody is watching. Understand what you run. Read what
-          the world published. Decide what genuinely reaches you. Put a next step in
+          Aperçu is a harness in the plainest sense: something you wrap around a declared
+          project that keeps running when nobody is watching. Hold what you declared. Watch
+          the third parties behind it. Judge what genuinely reaches you. Put a next step in
           somebody's hands — a person's or an agent's — with the sources attached.
+        </p>
+
+        <p>
+          Which is to say it does a job that already has a name. A GRC analyst assessing
+          third-party risk does exactly this loop: know what the organization depends on,
+          track what's happening to those third parties, decide what's material, recommend
+          a response, keep the record. Most teams shipping software today have no such
+          person, and the surface keeps growing anyway.
         </p>
 
         <p>
@@ -204,7 +237,7 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — security intel, tuned to your stack</span>
+      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — a GRC analyst for your security team</span>
 
       <div class="footer__links">
         <a href="/about/" class="footer__link">About</a>

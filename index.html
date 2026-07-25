@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aperçu — Security intel, tuned to your stack</title>
-  <meta name="description" content="Aperçu is a security intel harness customized to your tech stack. It turns noisy public signals into source-backed alerts, recommended remediations, and action your team and its agents can take.">
+  <title>Aperçu — A GRC analyst for your security team</title>
+  <meta name="description" content="Declare your project and tech stack. Aperçu monitors the third-party SaaS and open source you depend on, surfaces the threats that actually reach you, and proposes remediation tailored to the threat and your environment.">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Aperçu — Security intel, tuned to your stack">
-  <meta property="og:description" content="A security intel harness customized to your tech stack. Noisy public signals in, source-backed alerts and remediations out — for your team and its agents.">
+  <meta property="og:title" content="Aperçu — A GRC analyst for your security team">
+  <meta property="og:description" content="Declare your project and stack. Aperçu monitors your third-party SaaS and OSS, surfaces the threats that reach you, and proposes remediation tailored to your environment.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://apercu.ai">
   <meta name="twitter:card" content="summary_large_image">
@@ -58,9 +58,9 @@
 
       <nav class="nav">
         <a href="#how" class="nav__link">How it works</a>
-        <a href="#alert" class="nav__link">The alert</a>
+        <a href="#intel" class="nav__link">The intel</a>
+        <a href="#surface" class="nav__link">Coverage</a>
         <a href="#agents" class="nav__link">For agents</a>
-        <a href="#sources" class="nav__link">Sources</a>
         <a href="/notes/" class="nav__link">Notes</a>
         <a href="#access" class="nav__link nav__link--cta">Get early access</a>
       </nav>
@@ -77,103 +77,88 @@
           <div class="hero__content">
             <span class="eyebrow eyebrow--signal">Security intel harness</span>
             <h1 class="hero__title">
-              Most security news<br>
-              isn't about <em>you</em>.
+              Declare your stack.<br>
+              Get an <em>analyst</em> on it.
             </h1>
             <p class="hero__subtitle">
-              Aperçu learns your actual tech stack, then reads the firehose of public
-              security signal on your behalf — so your team and your agents see only
-              what genuinely puts you at risk, with sources attached and a fix already
-              drafted.
+              You and your agents declare the project and the tech stack behind it. Aperçu
+              monitors every third-party SaaS vendor and open source dependency you named,
+              surfaces the threats that genuinely reach you, and proposes remediation
+              tailored to the threat and your environment.
+            </p>
+            <p class="hero__subtitle" style="margin-bottom: var(--space-xl);">
+              <strong>It's a GRC analyst for your security team</strong> — the one that reads
+              everything, knows what you run, and shows up with the fix already drafted.
             </p>
             <div class="hero__cta">
               <a href="#access" class="btn btn--primary btn--lg">Get early access</a>
               <a href="#how" class="btn btn--secondary btn--lg">See how it works</a>
             </div>
-            <p class="hero__note">Read-only by default · Bring your own repos · No agent acts without your rules</p>
+            <p class="hero__note">Read-only by default · You declare the scope · No agent acts without your rules</p>
           </div>
 
           <div class="hero__visual">
             <div class="console">
               <div class="console__bar">
                 <div class="console__dots"><span></span><span></span><span></span></div>
-                <span class="console__label">apercu · alerts · acme-platform</span>
+                <span class="console__label">apercu · acme-platform</span>
               </div>
               <div class="console__body">
-                <article class="alert">
-                  <div class="alert__head">
-                    <span class="sev sev--high">High</span>
-                    <span class="alert__id">APC-1184</span>
-                    <span class="alert__time">2m ago</span>
+                <div class="declare">
+                  <div class="declare__row">
+                    <div class="declare__key">Project</div>
+                    <div class="declare__val">acme-platform · production</div>
                   </div>
-
-                  <h2 class="alert__title">
-                    Unsafe deserialization in the job-queue library your workers run in production
-                  </h2>
-
-                  <div class="alert__block">
-                    <div class="alert__label">Why this one matters to you</div>
-                    <p class="alert__text">
-                      You run the affected minor version in <em>services/worker</em>, and the
-                      vulnerable path is reachable — your queue accepts payloads from an
-                      internet-facing endpoint. <em>3 of 41</em> advisories today touch your stack.
-                      This is the only one that reaches production.
-                    </p>
+                  <div class="declare__row">
+                    <div class="declare__key">Declared by</div>
+                    <div class="declare__val">dana@acme · claude-agent</div>
                   </div>
-
-                  <div class="alert__block">
-                    <div class="alert__label">Matched against your stack</div>
-                    <div class="stack-strip">
-                      <span class="chip chip--match"><span class="chip__dot"></span>worker@2.4.1</span>
-                      <span class="chip chip--ink">node 20</span>
-                      <span class="chip chip--ink">postgres 16</span>
-                      <span class="chip chip--ink">redis</span>
-                      <span class="chip chip--ink">aws ecs</span>
+                  <div class="declare__row">
+                    <div class="declare__key">Open source</div>
+                    <div class="declare__val">
+                      <div class="stack-strip">
+                        <span class="chip chip--ink">node 20</span>
+                        <span class="chip chip--ink">next 15</span>
+                        <span class="chip chip--ink">postgres 16</span>
+                        <span class="chip chip--ink">redis</span>
+                        <span class="chip chip--ink">job-queue 2.4</span>
+                        <span class="chip chip--ink">+ 38</span>
+                      </div>
                     </div>
                   </div>
-
-                  <div class="alert__block">
-                    <div class="alert__label">Recommended remediation</div>
-                    <div class="diff">
-<div class="ctx">  package.json</div><div class="del">- "job-queue": "^2.4.1"</div><div class="add">+ "job-queue": "^2.6.0"</div><div class="ctx">  # no breaking changes in your call sites (4 checked)</div>
+                  <div class="declare__row">
+                    <div class="declare__key">SaaS</div>
+                    <div class="declare__val">
+                      <div class="stack-strip">
+                        <span class="chip chip--ink">okta</span>
+                        <span class="chip chip--ink">stripe</span>
+                        <span class="chip chip--ink">datadog</span>
+                        <span class="chip chip--ink">vercel</span>
+                        <span class="chip chip--ink">github</span>
+                        <span class="chip chip--ink">+ 2</span>
+                      </div>
                     </div>
                   </div>
+                  <div class="declare__row">
+                    <div class="declare__key">Exposure</div>
+                    <div class="declare__val">public API · internal admin · aws ecs</div>
+                  </div>
 
-                  <div class="alert__block">
-                    <div class="alert__label">Sources</div>
-                    <div class="alert__sources">
-                      <span class="source-tag">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/></svg>
-                        National vuln DB
-                      </span>
-                      <span class="source-tag">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>
-                        Ecosystem advisory
-                      </span>
-                      <span class="source-tag">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></svg>
-                        Maintainer commit
-                      </span>
-                      <span class="source-tag">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                        Maintainer thread
-                      </span>
+                  <div class="declare__foot">
+                    <div class="declare__stat">
+                      <b>51</b> third parties monitored
+                    </div>
+                    <div class="declare__stat declare__stat--signal">
+                      <b>2</b> reach you this week
+                    </div>
+                    <div class="declare__stat">
+                      <b>39</b> ruled out, with reasons
                     </div>
                   </div>
-
-                  <div class="alert__actions">
-                    <span class="action action--primary">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12M18 9v12M6 21a3 3 0 100-6 3 3 0 000 6zM18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>
-                      Open PR
-                    </span>
-                    <span class="action">File ticket</span>
-                    <span class="action">Hand to agent</span>
-                    <span class="action">Snooze · not reachable</span>
-                  </div>
-                </article>
+                </div>
               </div>
             </div>
-            <p class="console__caption">Illustrative example. Alert IDs, versions, and paths are fictional.</p>
+            <p class="console__caption">Illustrative example. Project, counts, and findings are fictional.</p>
           </div>
         </div>
       </div>
@@ -184,25 +169,26 @@
       <div class="container">
         <div class="section-intro">
           <span class="eyebrow">The problem</span>
-          <h2>The feed isn't the problem. The filter is.</h2>
+          <h2>A feed can't do the analyst's job.</h2>
           <p>
-            Public security signal is abundant and free. What nobody has is the
-            context to say which of it applies to <em>this</em> codebase, running
-            <em>these</em> versions, on <em>that</em> infrastructure — and what to do about it
-            before the next standup.
+            Public security signal is abundant and free. What no feed can supply is the
+            judgment in between: does this touch a vendor or a package we actually depend
+            on, does it reach anything we expose, and what specifically should we change
+            given how we've deployed it. That judgment is a job — and most teams have
+            nobody doing it.
           </p>
         </div>
 
         <div class="compare fade-in">
           <div class="compare__col">
-            <div class="compare__label">Today · 41 advisories</div>
+            <div class="compare__label">This week · 41 signals</div>
             <ul class="noise-list">
-              <li class="is-muted">ecosystem you don't use</li>
+              <li class="is-muted">ecosystem you never declared</li>
               <li class="is-muted">version you already passed</li>
-              <li class="is-kept">reachable in services/worker</li>
+              <li class="is-kept">reachable in a package you run</li>
               <li class="is-muted">dev-only dependency</li>
-              <li class="is-muted">vendor product not deployed</li>
-              <li class="is-kept">exposed config in your IaC</li>
+              <li class="is-muted">vendor product you don't use</li>
+              <li class="is-kept">vendor incident in your integration</li>
               <li class="is-muted">theoretical, no exploit path</li>
               <li class="is-muted">duplicate of yesterday's</li>
             </ul>
@@ -215,14 +201,15 @@
           </div>
 
           <div class="compare__col compare__col--out">
-            <div class="compare__label">After aperçu · 2 alerts</div>
+            <div class="compare__label">After aperçu · 2 briefs</div>
             <ul class="noise-list">
-              <li class="is-kept">High · deserialization reachable from public endpoint</li>
-              <li class="is-kept">Moderate · storage bucket policy drifted open</li>
+              <li class="is-kept">High · OSS · deserialization reachable from your public API</li>
+              <li class="is-kept">Moderate · SaaS · vendor token scope wider than you assumed</li>
             </ul>
             <p class="text-sm mt-lg">
-              Each one carries the sources it came from, why it matched your stack,
-              and a remediation you can review, hand to an agent, or reject.
+              Each one arrives as a worked case: the sources it came from, why it reaches
+              your declared environment, and the specific change that resolves it — ready
+              for a person or an agent to carry out.
             </p>
           </div>
         </div>
@@ -234,66 +221,208 @@
       <div class="container">
         <div class="section-intro">
           <span class="eyebrow eyebrow--signal">How it works</span>
-          <h2>A harness, not another dashboard.</h2>
+          <h2>Declare once. Monitored continuously.</h2>
           <p>
-            Aperçu wraps your stack in a loop that runs whether or not anyone is
-            watching: understand what you run, read what the world published, decide
-            what reaches you, and put a next step in your hands.
+            Aperçu is a harness you wrap around a project: it holds what you declared, keeps
+            watching the third parties behind it, and does the analyst's loop whether or not
+            anyone is looking.
           </p>
         </div>
 
         <div class="steps stagger-children fade-in">
           <div class="step">
             <div class="step__num">01</div>
-            <h3 class="step__title">Fingerprint the stack</h3>
+            <h3 class="step__title">Declare the project</h3>
             <p class="step__text">
-              Point aperçu at your repos, lockfiles, containers, and infrastructure
-              definitions. It builds a living inventory — packages, versions, services,
-              cloud primitives, and how they're actually wired together.
+              You or your agent register a project and the stack behind it — the open source
+              you build on, the SaaS vendors you've integrated, and how it's deployed and
+              exposed. Declaration is explicit, so scope is never a guess.
             </p>
           </div>
           <div class="step">
             <div class="step__num">02</div>
-            <h3 class="step__title">Ingest the signal</h3>
+            <h3 class="step__title">Monitor the third parties</h3>
             <p class="step__text">
-              Advisory databases, ecosystem feeds, vendor bulletins, maintainer commits
-              and release notes, and credible public research — continuously pulled and
-              normalized into one shape.
+              Every vendor and dependency you named gets watched continuously — advisories,
+              vendor security bulletins, breach disclosures, maintainer activity, and
+              credible public research, pulled and normalized into one shape.
             </p>
           </div>
           <div class="step">
             <div class="step__num">03</div>
-            <h3 class="step__title">Match and rank</h3>
+            <h3 class="step__title">Judge what reaches you</h3>
             <p class="step__text">
-              Every signal is tested against your inventory: do you run it, do you run
-              the affected version, is the vulnerable path reachable, and is it exposed?
-              Everything that fails those tests is suppressed, with its reasoning kept.
+              Each signal is tested against what you declared: do you run it, at that version,
+              on a path something can reach, behind an exposure that matters? Everything that
+              fails is ruled out — with the reasoning kept.
             </p>
           </div>
           <div class="step">
             <div class="step__num">04</div>
-            <h3 class="step__title">Enable action</h3>
+            <h3 class="step__title">Propose the remediation</h3>
             <p class="step__text">
-              What survives arrives as an alert with sources, a plain-language rationale,
-              and a drafted remediation — ready to become a pull request, a ticket, or a
-              task your coding agent can pick up.
+              What survives arrives as intel you can act on: sources cited, impact explained
+              in your terms, and a remediation shaped to the threat <em>and</em> your
+              environment — ready to become a pull request, a ticket, or an agent's task.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ What an alert carries ═══════════════ -->
-    <section class="section" id="alert">
+    <!-- ═══════════════ The intel ═══════════════ -->
+    <section class="section" id="intel">
       <div class="container">
         <div class="section-intro">
           <span class="eyebrow">The unit of work</span>
-          <h2>Every alert has to earn the interrupt.</h2>
+          <h2>Not an alert. A worked case.</h2>
           <p>
-            An aperçu alert is not a link to a CVE page. It's a small, complete case
-            file: what happened, why it reaches you specifically, what the sources
-            actually say, and the smallest change that resolves it.
+            An aperçu brief is not a link to an advisory page. It's what an analyst would hand
+            you: what happened, why it reaches your declared environment specifically, what the
+            sources actually say, and the smallest change that resolves it. Open source and
+            SaaS alike.
           </p>
+        </div>
+
+        <div class="brief-grid fade-in">
+          <!-- OSS brief -->
+          <div class="console">
+            <div class="console__bar">
+              <div class="console__dots"><span></span><span></span><span></span></div>
+              <span class="console__label">brief · open source</span>
+            </div>
+            <div class="console__body">
+              <article class="alert">
+                <div class="alert__head">
+                  <span class="sev sev--high">High</span>
+                  <span class="kind-tag">OSS</span>
+                  <span class="alert__time">APC-1184</span>
+                </div>
+
+                <h3 class="alert__title">
+                  Unsafe deserialization in a job-queue library your workers run in production
+                </h3>
+
+                <div class="alert__block">
+                  <div class="alert__label">Why it reaches you</div>
+                  <p class="alert__text">
+                    You declared this package at an affected version in <em>services/worker</em>,
+                    and the vulnerable path is reachable — your queue accepts payloads from the
+                    public API you declared as internet-facing.
+                  </p>
+                </div>
+
+                <div class="alert__block">
+                  <div class="alert__label">Tailored remediation</div>
+                  <div class="diff">
+<div class="ctx">  package.json</div><div class="del">- "job-queue": "^2.4.1"</div><div class="add">+ "job-queue": "^2.6.0"</div><div class="ctx">  # no breaking changes in your call sites (4 checked)</div>
+                  </div>
+                </div>
+
+                <div class="alert__block">
+                  <div class="alert__label">Sources</div>
+                  <div class="alert__sources">
+                    <span class="source-tag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/></svg>
+                      National vuln DB
+                    </span>
+                    <span class="source-tag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>
+                      Ecosystem advisory
+                    </span>
+                    <span class="source-tag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></svg>
+                      Maintainer commit
+                    </span>
+                  </div>
+                </div>
+
+                <div class="alert__actions">
+                  <span class="action action--primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12M18 9v12M6 21a3 3 0 100-6 3 3 0 000 6zM18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>
+                    Open PR
+                  </span>
+                  <span class="action">Hand to agent</span>
+                  <span class="action">Rule out</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- SaaS brief -->
+          <div class="console">
+            <div class="console__bar">
+              <div class="console__dots"><span></span><span></span><span></span></div>
+              <span class="console__label">brief · saas vendor</span>
+            </div>
+            <div class="console__body">
+              <article class="alert">
+                <div class="alert__head">
+                  <span class="sev sev--moderate">Moderate</span>
+                  <span class="kind-tag">SaaS</span>
+                  <span class="alert__time">APC-1187</span>
+                </div>
+
+                <h3 class="alert__title">
+                  Your email-delivery vendor disclosed a token-scope flaw in its integration API
+                </h3>
+
+                <div class="alert__block">
+                  <div class="alert__label">Why it reaches you</div>
+                  <p class="alert__text">
+                    You declared this vendor, and the affected integration is one you use. The
+                    token you issued carries <em>broader scope than the flaw requires</em>, and
+                    it hasn't been rotated inside the vendor's stated exposure window.
+                  </p>
+                </div>
+
+                <div class="alert__block">
+                  <div class="alert__label">Tailored remediation</div>
+                  <div class="diff">
+<div class="ctx">  1. rotate the integration token</div><div class="ctx">  2. reissue scoped to send-only</div><div class="add">+ restrict to the 2 endpoints you call</div><div class="ctx">  3. review vendor audit log for the window</div>
+                  </div>
+                </div>
+
+                <div class="alert__block">
+                  <div class="alert__label">Sources</div>
+                  <div class="alert__sources">
+                    <span class="source-tag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/></svg>
+                      Vendor security bulletin
+                    </span>
+                    <span class="source-tag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+                      Vendor status history
+                    </span>
+                    <span class="source-tag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                      Disclosure writeup
+                    </span>
+                  </div>
+                </div>
+
+                <div class="alert__actions">
+                  <span class="action action--primary">File ticket</span>
+                  <span class="action">Hand to agent</span>
+                  <span class="action">Rule out</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <p class="console__caption">
+          Illustrative examples. The vendor is described by function rather than named, and no
+          real incident is depicted.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ What a brief carries ═══════════════ -->
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">What you get</span>
+          <h2>The analyst's habits, in every brief.</h2>
         </div>
 
         <div class="feature-grid stagger-children fade-in">
@@ -303,8 +432,8 @@
             </svg>
             <h3 class="feature__title">Source-backed, always</h3>
             <p class="feature__text">
-              Every claim links to the primary record it came from — advisory, commit,
-              bulletin, or thread. If aperçu can't cite it, aperçu doesn't assert it.
+              Every claim links to the primary record it came from — advisory, vendor bulletin,
+              commit, or disclosure. If aperçu can't cite it, aperçu doesn't assert it.
             </p>
           </div>
 
@@ -312,11 +441,10 @@
             <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
             </svg>
-            <h3 class="feature__title">Stack-aware ranking</h3>
+            <h3 class="feature__title">Scored against what you declared</h3>
             <p class="feature__text">
-              Severity is scored against your deployment, not the abstract worst case.
-              A critical in a package you import but never reach ranks below a moderate
-              on your edge.
+              Severity is judged against your deployment and exposure, not the abstract worst
+              case. A critical you can't reach ranks below a moderate on your edge.
             </p>
           </div>
 
@@ -324,10 +452,10 @@
             <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/>
             </svg>
-            <h3 class="feature__title">Remediation, drafted</h3>
+            <h3 class="feature__title">Remediation fit to your environment</h3>
             <p class="feature__text">
-              A concrete change — version bump, config edit, policy tightening — checked
-              against your call sites, with the blast radius named before you touch it.
+              Not "upgrade to latest." The specific bump, config change, scope restriction, or
+              rotation that fits how you've actually deployed — with the blast radius named.
             </p>
           </div>
 
@@ -335,10 +463,10 @@
             <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M3 12h4l3 8 4-16 3 8h4"/>
             </svg>
-            <h3 class="feature__title">Suppression you can audit</h3>
+            <h3 class="feature__title">Rulings you can audit</h3>
             <p class="feature__text">
-              The 39 things aperçu filtered out aren't deleted. Each carries the reason
-              it was dropped, so a quiet week is evidence rather than a hope.
+              The 39 signals aperçu ruled out aren't deleted. Each keeps the reason it didn't
+              reach you, so a quiet week is evidence rather than a hope.
             </p>
           </div>
 
@@ -346,10 +474,10 @@
             <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/>
             </svg>
-            <h3 class="feature__title">Plain-language rationale</h3>
+            <h3 class="feature__title">Written for the whole room</h3>
             <p class="feature__text">
-              Written so an engineer, a founder, and an auditor read the same alert and
-              reach the same conclusion — no severity theater, no vendor adjectives.
+              An engineer, a founder, and an auditor read the same brief and reach the same
+              conclusion — no severity theater, no vendor adjectives.
             </p>
           </div>
 
@@ -357,101 +485,69 @@
             <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
               <path d="M12 3v18M5 8l7-5 7 5v8l-7 5-7-5z"/>
             </svg>
-            <h3 class="feature__title">A record that holds up</h3>
+            <h3 class="feature__title">A third-party risk record</h3>
             <p class="feature__text">
-              What you were told, when, on what evidence, and what you decided — kept as
-              a trail you can hand to a customer, a board, or an assessor.
+              What you were told about which vendor, when, on what evidence, and what you
+              decided — the trail a customer, a board, or an assessor will eventually ask for.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ For agents ═══════════════ -->
-    <section class="section section--ink" id="agents">
+    <!-- ═══════════════ Coverage ═══════════════ -->
+    <section class="section" id="surface">
       <div class="container">
-        <div class="split">
+        <div class="section-intro">
+          <span class="eyebrow">Coverage</span>
+          <h2>Both halves of your third-party surface.</h2>
+          <p>
+            Most of your attack surface is somebody else's software. Half of it you compiled
+            in; half of it you signed a contract for. Aperçu watches both — because a vendor
+            incident and a vulnerable dependency arrive on the same Tuesday, and neither one
+            announces itself.
+          </p>
+        </div>
+
+        <div class="split fade-in">
           <div>
-            <span class="eyebrow eyebrow--signal">Built for AI-enabled teams</span>
-            <h2>Your agents need context, not another feed.</h2>
-            <p>
-              If your team ships with coding agents, they're already touching
-              dependencies, infrastructure, and config. Aperçu gives them the same
-              stack-aware picture your engineers get — structured, cited, and bounded
-              by rules you set.
-            </p>
+            <div class="compare__label">Open source you build on</div>
             <ul class="check-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Alerts served as structured, machine-readable cases — sources, matched components, and proposed change as first-class fields.</span>
+                <span>Direct and transitive dependencies across npm, PyPI, Go, crates, Maven, and more</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>An MCP server and a CLI, so the agent in your editor and the one in your pipeline read from the same source of truth.</span>
+                <span>Runtimes, databases, and base images — the layers a dependency scan skips</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Policy at the boundary: what an agent may draft, what it may open, and what always stops at a human.</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Read-only until you say otherwise. Write access is opt-in, per repo, per action.</span>
+                <span>Maintainer signals: commits, releases, abandonment, and ownership changes</span>
               </li>
             </ul>
           </div>
 
           <div>
-            <div class="console">
-              <div class="console__bar">
-                <div class="console__dots"><span></span><span></span><span></span></div>
-                <span class="console__label">agent session</span>
-              </div>
-              <div class="console__body">
-                <div class="code">
-<div><span class="c"># the agent asks aperçu what actually matters</span></div>
-<div><span class="k">$</span> apercu alerts <span class="p">--reachable --since 24h</span></div>
-<div>&nbsp;</div>
-<div><span class="p">APC-1184</span>  high      job-queue@2.4.1   services/worker</div>
-<div><span class="p">APC-1187</span>  moderate  storage-policy    infra/prod.tf</div>
-<div>&nbsp;</div>
-<div><span class="c"># pull the full case, sources included</span></div>
-<div><span class="k">$</span> apercu show <span class="s">APC-1184</span> <span class="p">--json</span></div>
-<div>&nbsp;</div>
-<div><span class="p">{</span></div>
-<div>  <span class="s">"severity_for_you"</span>: <span class="s">"high"</span>,</div>
-<div>  <span class="s">"reachable"</span>: <span class="k">true</span>,</div>
-<div>  <span class="s">"matched"</span>: [<span class="s">"services/worker"</span>],</div>
-<div>  <span class="s">"sources"</span>: [<span class="s">"nvd"</span>, <span class="s">"ghsa"</span>, <span class="s">"commit"</span>],</div>
-<div>  <span class="s">"remediation"</span>: <span class="s">"bump ^2.6.0"</span>,</div>
-<div>  <span class="s">"policy"</span>: <span class="s">"agent_may_open_pr"</span></div>
-<div><span class="p">}</span></div>
-<div>&nbsp;</div>
-<div><span class="c"># and acts inside the rules you set</span></div>
-<div><span class="k">$</span> apercu act <span class="s">APC-1184</span> <span class="p">--open-pr</span></div>
-<div><span class="s">→ opened #482 · awaiting human review</span></div>
-                </div>
-              </div>
-            </div>
-            <p class="console__caption">Interface shown for illustration; commands are representative.</p>
+            <div class="compare__label">SaaS you've integrated</div>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Vendor security bulletins, breach disclosures, and status history</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>The integration surface you actually use — tokens, scopes, webhooks, OAuth grants</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Fourth-party exposure: the sub-processors your vendors just changed</span>
+              </li>
+            </ul>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ═══════════════ Sources ═══════════════ -->
-    <section class="section" id="sources">
-      <div class="container">
-        <div class="section-intro">
-          <span class="eyebrow">What it reads</span>
-          <h2>Public signal, read properly.</h2>
-          <p>
-            Aperçu doesn't invent intelligence. It reads what is already published —
-            widely, continuously, and with an eye on your inventory — then does the
-            correlation nobody has time to do by hand.
-          </p>
-        </div>
-
-        <div class="source-grid fade-in">
+        <div class="source-grid fade-in mt-3xl">
           <div class="source-cell">
             <div class="source-cell__name">National vulnerability databases</div>
             <div class="source-cell__kind">CVE records · CVSS · CPE</div>
@@ -461,8 +557,12 @@
             <div class="source-cell__kind">npm · PyPI · Go · crates · Maven</div>
           </div>
           <div class="source-cell">
-            <div class="source-cell__name">Vendor bulletins</div>
-            <div class="source-cell__kind">cloud · database · runtime</div>
+            <div class="source-cell__name">Vendor security bulletins</div>
+            <div class="source-cell__kind">SaaS · cloud · infrastructure</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Breach &amp; incident disclosures</div>
+            <div class="source-cell__kind">vendor notices · regulator filings</div>
           </div>
           <div class="source-cell">
             <div class="source-cell__name">Maintainer activity</div>
@@ -477,27 +577,82 @@
             <div class="source-cell__kind">disclosures · writeups</div>
           </div>
           <div class="source-cell">
-            <div class="source-cell__name">Your own inventory</div>
-            <div class="source-cell__kind">lockfiles · images · IaC</div>
-          </div>
-          <div class="source-cell">
-            <div class="source-cell__name">Your own history</div>
-            <div class="source-cell__kind">decisions · suppressions</div>
+            <div class="source-cell__name">Your declaration &amp; history</div>
+            <div class="source-cell__kind">stack · exposure · past rulings</div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="metrics mt-3xl fade-in">
-          <div class="metric">
-            <div class="metric__value">Every source</div>
-            <p class="metric__label">cited on the alert it produced — no unattributed claims</p>
+    <!-- ═══════════════ For agents ═══════════════ -->
+    <section class="section section--ink" id="agents">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow eyebrow--signal">Built for AI-enabled teams</span>
+            <h2>Your agents declare it. Your agents act on it.</h2>
+            <p>
+              If your team ships with coding agents, they already know what the project depends
+              on — so let them say so. An agent can declare the stack it just changed, and read
+              back the same worked briefs your engineers get, bounded by rules you set.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Agents declare and amend the stack as it changes — a new dependency or a new vendor enters scope the moment it lands.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Briefs are served as structured cases — sources, matched components, exposure, and the proposed change as first-class fields.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>An MCP server and a CLI, so the agent in your editor and the one in your pipeline read from the same source of truth.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Policy at the boundary: what an agent may draft, what it may open, and what always stops at a human. Read-only until you say otherwise.</span>
+              </li>
+            </ul>
           </div>
-          <div class="metric">
-            <div class="metric__value">Every drop</div>
-            <p class="metric__label">recorded with the reason it didn't reach you</p>
-          </div>
-          <div class="metric">
-            <div class="metric__value">Every action</div>
-            <p class="metric__label">bounded by policy, whether taken by a person or an agent</p>
+
+          <div>
+            <div class="console">
+              <div class="console__bar">
+                <div class="console__dots"><span></span><span></span><span></span></div>
+                <span class="console__label">agent session</span>
+              </div>
+              <div class="console__body">
+                <div class="code">
+<div><span class="c"># the agent declares what it just shipped</span></div>
+<div><span class="k">$</span> apercu declare <span class="p">--project</span> acme-platform <span class="p">\</span></div>
+<div>    <span class="p">--oss</span> <span class="s">job-queue@2.4.1</span> <span class="p">--saas</span> <span class="s">email-delivery</span> <span class="p">\</span></div>
+<div>    <span class="p">--exposure</span> <span class="s">public-api</span></div>
+<div><span class="s">→ 51 third parties now monitored</span></div>
+<div>&nbsp;</div>
+<div><span class="c"># and asks what actually reaches the project</span></div>
+<div><span class="k">$</span> apercu briefs <span class="p">--reaches-me --since 7d</span></div>
+<div>&nbsp;</div>
+<div><span class="p">APC-1184</span>  high      oss    services/worker</div>
+<div><span class="p">APC-1187</span>  moderate  saas   email-delivery</div>
+<div>&nbsp;</div>
+<div><span class="k">$</span> apercu show <span class="s">APC-1184</span> <span class="p">--json</span></div>
+<div><span class="p">{</span></div>
+<div>  <span class="s">"kind"</span>: <span class="s">"oss"</span>,</div>
+<div>  <span class="s">"severity_for_you"</span>: <span class="s">"high"</span>,</div>
+<div>  <span class="s">"reaches_you"</span>: <span class="k">true</span>,</div>
+<div>  <span class="s">"via"</span>: [<span class="s">"public-api"</span>, <span class="s">"services/worker"</span>],</div>
+<div>  <span class="s">"sources"</span>: [<span class="s">"nvd"</span>, <span class="s">"ghsa"</span>, <span class="s">"commit"</span>],</div>
+<div>  <span class="s">"remediation"</span>: <span class="s">"bump ^2.6.0"</span>,</div>
+<div>  <span class="s">"policy"</span>: <span class="s">"agent_may_open_pr"</span></div>
+<div><span class="p">}</span></div>
+<div>&nbsp;</div>
+<div><span class="k">$</span> apercu act <span class="s">APC-1184</span> <span class="p">--open-pr</span></div>
+<div><span class="s">→ opened #482 · awaiting human review</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="console__caption">Interface shown for illustration; commands are representative.</p>
           </div>
         </div>
       </div>
@@ -513,15 +668,40 @@
 
         <div class="faq">
           <details class="faq__item">
-            <summary>Isn't this just a scanner?</summary>
+            <summary>Is this a compliance product?</summary>
             <div class="faq__answer">
               <p>
-                A scanner tells you what's in your dependency tree. Aperçu starts from the
-                outside world — everything being published about software like yours — and
-                works inward to the small set that reaches your deployment. The inventory is
-                the filter, not the product. That's also why aperçu covers things a
-                dependency scan never sees: vendor bulletins, infrastructure exposure,
-                and disclosures that never become a package advisory.
+                No. Aperçu does the analyst's work on third-party risk — monitoring the vendors
+                and open source you declared, judging what reaches you, and proposing the fix.
+                It doesn't map controls to a framework or run your audit. What it does produce
+                is the evidence trail that compliance work keeps asking for: what you knew about
+                which third party, when, and what you did about it.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary>Isn't this just a dependency scanner?</summary>
+            <div class="faq__answer">
+              <p>
+                A scanner reads your dependency tree and stops there. Aperçu starts from what you
+                declared — including SaaS vendors, which no scanner sees — and works outward
+                through everything being published about it. That's how it catches a vendor
+                disclosure, a widened token scope, or an abandoned maintainer, none of which
+                will ever appear as a package advisory.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary>Why declare the stack instead of just scanning for it?</summary>
+            <div class="faq__answer">
+              <p>
+                Because inference gets scope wrong in both directions, and because the things
+                that matter most aren't in a lockfile — which vendors you integrated, which
+                surface is public, what runs in production versus a branch nobody deploys.
+                Declaring makes scope explicit and reviewable. Your agents can keep the
+                declaration current as the code changes, so it doesn't rot.
               </p>
             </div>
           </details>
@@ -530,10 +710,10 @@
             <summary>Will it fix things without asking me?</summary>
             <div class="faq__answer">
               <p>
-                No. Aperçu is read-only until you grant write access, and write access is
-                scoped per repository and per action. The default posture for an agent is to
-                draft — open a pull request, file a ticket, prepare a change — and stop at a
-                human. Anything broader is a rule you write deliberately.
+                No. Aperçu is read-only until you grant write access, and write access is scoped
+                per repository and per action. The default posture for an agent is to draft —
+                open a pull request, file a ticket, prepare a change — and stop at a human.
+                Anything broader is a rule you write deliberately.
               </p>
             </div>
           </details>
@@ -542,23 +722,10 @@
             <summary>How do I know it isn't hiding something real?</summary>
             <div class="faq__answer">
               <p>
-                Suppression is visible. Everything aperçu decided not to show you stays
-                queryable with the reason attached — wrong ecosystem, version already past,
-                path not reachable, component not deployed. You can audit the filter, disagree
-                with it, and tune it. A quiet week should be something you can prove, not
-                something you have to trust.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq__item">
-            <summary>What does aperçu need access to?</summary>
-            <div class="faq__answer">
-              <p>
-                Enough to know what you run: dependency manifests and lockfiles, container
-                definitions, and infrastructure-as-code. It does not need your application
-                data, your customer data, or your secrets — and the inventory it builds is
-                yours to export or delete.
+                Rulings are visible. Everything aperçu decided not to surface stays queryable
+                with the reason attached — vendor not declared, version already past, path not
+                reachable, exposure doesn't apply. You can audit the judgment, disagree with it,
+                and tune it. A quiet week should be something you can prove.
               </p>
             </div>
           </details>
@@ -567,10 +734,10 @@
             <summary>Does it replace a security team?</summary>
             <div class="faq__answer">
               <p>
-                It replaces the part of the job that is reading, correlating, and discarding —
+                It replaces the part of the job that is reading, correlating, and ruling out —
                 the hours before the judgment. The judgment stays with your people. For teams
-                without a dedicated security function, aperçu is the thing that makes the
-                absence survivable.
+                without a dedicated security function, aperçu is what makes the absence
+                survivable.
               </p>
             </div>
           </details>
@@ -579,10 +746,10 @@
             <summary>Who is it for?</summary>
             <div class="faq__answer">
               <p>
-                Teams shipping real software with more surface area than headcount —
+                Teams shipping real software with more third-party surface than headcount —
                 especially ones where AI agents are already writing and deploying code. If
-                nobody on your team has time to read a hundred advisories a week, you're
-                the audience.
+                nobody owns the question "which of this week's news is about us," you're the
+                audience.
               </p>
             </div>
           </details>
@@ -595,11 +762,11 @@
       <div class="container">
         <div class="cta-band fade-in">
           <span class="eyebrow eyebrow--signal">Early access</span>
-          <h2>Point it at your stack.</h2>
+          <h2>Declare a project. See what reaches it.</h2>
           <p>
             Aperçu is in private development. Leave an address and we'll be in touch when
-            there's something real to put in your hands — a first inventory, a first week
-            of alerts, and the honest count of what it filtered out.
+            there's something real to put in your hands — one declared stack, a first week of
+            briefs, and the honest count of what got ruled out.
           </p>
           <form class="signup-form" action="https://apercuai.substack.com/subscribe" method="get" target="_blank" rel="noopener">
             <label class="visually-hidden" for="access-email">Work email</label>
@@ -615,7 +782,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — security intel, tuned to your stack</span>
+      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — a GRC analyst for your security team</span>
 
       <div class="footer__links">
         <a href="/about/" class="footer__link">About</a>

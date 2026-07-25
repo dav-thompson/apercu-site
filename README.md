@@ -6,6 +6,21 @@ Landing page for **Aperçu**, a security intel harness customized to your tech s
 > to their actual tech stack, turning noisy public signals into source-backed alerts,
 > recommended remediations, and enabling action.
 
+**Positioning:** the user and their agents *declare* a project and its tech stack. The
+third-party SaaS and open source behind it are monitored continuously, threats that
+genuinely reach the declared environment are surfaced, and remediation is proposed
+tailored to both the threat and the environment. In one line — it's a GRC analyst for
+your security team.
+
+Three things that copy must keep straight, because they're what makes the product
+different from a scanner or a feed:
+
+1. **Declared, not inferred.** Scope is registered explicitly, by a human or an agent.
+2. **SaaS and OSS are co-equal.** Vendor bulletins, breach disclosures, and integration
+   scope sit alongside dependency advisories — a scanner sees only the second half.
+3. **Intel, not alerts.** The unit of work is a worked case with a tailored remediation,
+   not a notification.
+
 **Live site:** https://apercu.ai
 
 ---
@@ -37,23 +52,29 @@ Static HTML/CSS/JS. No build step, no framework, no dependencies.
 
 | Anchor | Section | Job it does |
 |--------|---------|-------------|
-| — | Hero | Positioning + a live-looking example alert (the product's core artifact) |
-| — | The problem | 41 advisories in, 2 alerts out — the noise-to-signal collapse |
-| `#how` | How it works | Four steps: fingerprint → ingest → match & rank → enable action |
-| `#alert` | The unit of work | What every alert carries: sources, ranking, remediation, audit trail |
-| `#agents` | For agents | MCP/CLI surface, structured cases, policy boundaries |
-| `#sources` | Sources | What it reads, and the three "every…" commitments |
-| — | FAQ | The obvious objections, answered directly |
+| — | Hero | "Declare your stack. Get an analyst on it." + the declaration artifact showing OSS, SaaS, exposure, and the week's counts |
+| — | The problem | A feed can't do the analyst's job — 41 signals in, 2 briefs out |
+| `#how` | How it works | Four steps: declare → monitor → judge → propose |
+| `#intel` | The unit of work | Two side-by-side briefs, one OSS and one SaaS, each with a tailored remediation |
+| — | What you get | The analyst's habits: citation, scoring, tailored fixes, auditable rulings |
+| `#surface` | Coverage | Both halves of the third-party surface, plus the source types |
+| `#agents` | For agents | Agents declare the stack *and* act on briefs; MCP/CLI, policy boundaries |
+| — | FAQ | The obvious objections, including "is this a compliance product?" |
 | `#access` | Early access | Email capture (posts to Substack) |
 
 ### Content conventions
 
-- **Nothing is claimed without a source.** The example alert and CLI transcript are
-  labelled as illustrative, and use a fictional alert ID (`APC-1184`) and package name.
-  If you swap in real advisories, link the real records — the product's core promise is
+- **Nothing is claimed without a source.** The briefs and CLI transcript are labelled as
+  illustrative and use fictional IDs (`APC-1184`, `APC-1187`) and a fictional project. If
+  you swap in real advisories, link the real records — the product's core promise is
   citation, and the marketing site shouldn't undercut it.
-- **No fabricated metrics.** The metrics row states commitments ("every source is cited")
-  rather than invented numbers. Replace with real figures once they exist.
+- **Never depict a named vendor having a security incident.** The SaaS brief describes the
+  vendor by function ("your email-delivery vendor"), never by name. Real SaaS names appear
+  only in the hero's *declared stack*, where they make no claim about the vendor. Keep that
+  separation — a fabricated incident attributed to a real company is a legal problem, not a
+  design choice.
+- **No fabricated metrics.** Counts in the artifacts are captioned as fictional; the copy
+  states commitments rather than invented performance numbers.
 
 ---
 
@@ -87,10 +108,13 @@ severity, agent actions. Don't spend it on decoration.
 ### Key components
 
 - `.console` / `.console__bar` — dark product surface with a title bar
-- `.alert` — the alert case file (severity, rationale, matched stack, diff, sources, actions)
-- `.chip` / `.chip--match` / `.chip--ink` — tech-stack fingerprint pills
-- `.compare` — the noise → signal before/after
-- `.steps`, `.feature-grid`, `.source-grid`, `.metrics`, `.faq`
+- `.declare` — the declaration artifact (project, who declared it, OSS, SaaS, exposure,
+  and a `.declare__foot` stat row)
+- `.alert` — a brief: severity, `.kind-tag` (OSS/SaaS), rationale, remediation, sources,
+  actions. `.brief-grid` lays two of them side by side.
+- `.chip` / `.chip--match` / `.chip--ink` — stack pills
+- `.compare` — the signal → brief before/after
+- `.steps`, `.feature-grid`, `.source-grid`, `.faq`
 - `.section--ink` — dark section wrapper that recolors headings, text, and buttons
 
 Spacing uses the `--space-*` scale; type uses fluid `clamp()` sizes. Both are defined at
@@ -100,11 +124,12 @@ the top of `css/style.css`.
 
 ## Editing
 
-### Changing the example alert
+### Changing the example artifacts
 
-The alert lives inline in `index.html` under the hero. Keep the
-`.console__caption` disclaimer if the content stays fictional; remove it only when the
-example is a real, correctly-cited advisory.
+The declaration lives inline in the hero; the two briefs live in the `#intel` section.
+Keep the `.console__caption` disclaimers if the content stays fictional; remove one only
+when that example is a real, correctly-cited advisory — and re-read the vendor-naming rule
+above before touching the SaaS brief.
 
 ### Adding a note
 

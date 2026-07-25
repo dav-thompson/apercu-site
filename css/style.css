@@ -644,8 +644,97 @@ strong { color: var(--color-text-primary); font-weight: 500; }
 }
 
 /* ─────────────────────────────────────────────────────────────
+   Declaration — the project + stack you register
+   ───────────────────────────────────────────────────────────── */
+.declare {
+  color: var(--color-ink-text);
+  font-size: var(--text-sm);
+}
+
+.declare__row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--color-ink-line);
+  align-items: start;
+}
+
+.declare__row:first-child { border-top: 0; padding-top: 0; }
+
+.declare__key {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--color-ink-muted);
+  padding-top: 5px;
+}
+
+.declare__val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--color-ink-text);
+}
+
+.declare__foot {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-ink-line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: var(--space-md);
+}
+
+.declare__stat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+
+.declare__stat b {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-bg-primary);
+}
+
+.declare__stat--signal b { color: var(--color-signal-bright); }
+
+@media (max-width: 480px) {
+  .declare__row { grid-template-columns: 1fr; gap: 2px; }
+  .declare__key { padding-top: 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────
    Alert Card — the core artifact
    ───────────────────────────────────────────────────────────── */
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.brief-grid > * { min-width: 0; }
+
+.kind-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--color-ink-line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
 .alert {
   color: var(--color-ink-text);
   font-size: var(--text-sm);
