@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — Aperçu</title>
+  <meta name="description" content="Field notes from building Aperçu: stack-aware security intelligence, source-backed alerting, and giving AI agents something worth acting on.">
+
+  <meta property="og:title" content="Notes — Aperçu">
+  <meta property="og:description" content="Field notes from building a security intel harness tuned to your tech stack.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231C1917'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23F59E0B' stroke-width='2'/><circle cx='16' cy='16' r='2.5' fill='%23F59E0B'/></svg>">
+
+  <!-- Reveal-on-scroll needs JS; without it, show everything immediately -->
+  <noscript>
+    <style>
+      .fade-in, .stagger-children > *, .hero__title, .hero__subtitle,
+      .hero__cta, .hero__note, .hero__visual {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1C1917"/>
+          <circle cx="16" cy="16" r="7" fill="none" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="16" cy="16" r="2.5" fill="#F59E0B"/>
+        </svg>
+        aperçu
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav">
+        <a href="/#how" class="nav__link">How it works</a>
+        <a href="/#agents" class="nav__link">For agents</a>
+        <a href="/notes/" class="nav__link">Notes</a>
+        <a href="/about/" class="nav__link">About</a>
+        <a href="/#access" class="nav__link nav__link--cta">Get early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="header-spacer"></div>
+
+  <main>
+    <header class="about-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow--signal">Field notes</span>
+        <h1 class="about-hero__title">Notes from the build.</h1>
+        <p class="about-hero__intro">
+          How aperçu decides what matters, what we got wrong on the way there, and what
+          it takes to make an alert an agent can safely act on.
+        </p>
+      </div>
+    </header>
+
+    <section class="section section--sm">
+      <div class="container">
+        <article class="featured-post fade-in">
+          <div class="featured-post__label">Latest</div>
+          <h2 class="featured-post__title">
+            <a href="/notes/stack-context-is-the-filter/">Stack context is the filter</a>
+          </h2>
+          <p class="featured-post__excerpt">
+            Security intelligence has never been scarce. Relevance has. The thing that
+            turns a firehose into two alerts isn't a better feed — it's knowing precisely
+            what you run.
+          </p>
+          <div class="featured-post__meta">July 2026 · 6 min read</div>
+        </article>
+
+        <div class="posts-list fade-in">
+          <a href="/notes/advisory-to-pull-request/" class="post-item">
+            <span class="post-item__title">From advisory to pull request: the last mile is the whole job</span>
+            <span class="post-item__date">Coming soon</span>
+          </a>
+          <a href="/notes/alerts-agents-can-act-on/" class="post-item">
+            <span class="post-item__title">Designing alerts an agent can act on without supervision</span>
+            <span class="post-item__date">Coming soon</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sm">
+      <div class="container">
+        <div class="newsletter fade-in">
+          <h2 class="newsletter__title">Get the notes</h2>
+          <p class="newsletter__description">
+            Occasional writing on stack-aware security intel and the agents we're building
+            it for. No drip sequence.
+          </p>
+          <form class="newsletter__form" action="https://apercuai.substack.com/subscribe" method="get" target="_blank" rel="noopener">
+            <label class="visually-hidden" for="notes-email">Email address</label>
+            <input type="email" id="notes-email" name="email" class="newsletter__input" placeholder="you@company.com" required>
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — security intel, tuned to your stack</span>
+
+      <div class="footer__links">
+        <a href="/about/" class="footer__link">About</a>
+        <a href="/notes/" class="footer__link">Notes</a>
+        <a href="https://twitter.com/roundsquarre" target="_blank" rel="noopener" class="footer__link" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="#" class="back-to-top">↑ Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

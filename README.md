@@ -1,48 +1,12 @@
-# Aperçu Website
+# Aperçu — Website
 
-A minimalist personal website for documenting projects at the intersection of finance, security, and AI.
+Landing page for **Aperçu**, a security intel harness customized to your tech stack.
+
+> Aperçu helps AI-enabled teams and their agents understand which security risks matter
+> to their actual tech stack, turning noisy public signals into source-backed alerts,
+> recommended remediations, and enabling action.
 
 **Live site:** https://apercu.ai
-
----
-
-## Quick Start (Deployment)
-
-### Option 1: Cloudflare Pages (Recommended)
-
-Since you already own apercu.ai through Cloudflare, this is the simplest deployment method.
-
-#### Step 1: Upload to GitHub
-
-1. Open **GitHub Desktop**
-2. Click **File → Add Local Repository** (or drag the folder)
-3. If it's not a repo yet, click **Create Repository**
-4. Name it `apercu-site`
-5. Click **Publish Repository**
-6. Make sure "Keep this code private" is **unchecked** (Cloudflare Pages free tier requires public repos)
-
-#### Step 2: Connect Cloudflare Pages
-
-1. Log in to [Cloudflare Dashboard](https://dash.cloudflare.com)
-2. Click **Workers & Pages** in the left sidebar
-3. Click **Create Application** → **Pages** → **Connect to Git**
-4. Authorize GitHub and select your `apercu-site` repository
-5. Configure build settings:
-   - **Project name:** `apercu-site`
-   - **Production branch:** `main`
-   - **Build command:** (leave empty)
-   - **Build output directory:** (leave empty or `/`)
-6. Click **Save and Deploy**
-
-#### Step 3: Connect Your Domain
-
-1. After deployment, go to your project in Cloudflare Pages
-2. Click **Custom domains** tab
-3. Click **Set up a custom domain**
-4. Enter `apercu.ai`
-5. Cloudflare will automatically configure DNS since you own the domain there
-
-**Your site will be live at https://apercu.ai within minutes!**
 
 ---
 
@@ -50,72 +14,46 @@ Since you already own apercu.ai through Cloudflare, this is the simplest deploym
 
 ```
 apercu-site/
-├── index.html              # Homepage
+├── index.html                              # Landing page
 ├── css/
-│   └── style.css           # All styles
+│   └── style.css                           # Design system + all components
 ├── js/
-│   └── main.js             # Navigation, animations
+│   └── main.js                             # Nav, scroll animations
 ├── about/
-│   └── index.html          # About page
-├── projects/
-│   ├── index.html          # Projects listing
-│   ├── fund/
-│   │   └── index.html      # Fun(d) project
-│   ├── clawdbot/
-│   │   └── index.html      # Clawdbot project
-│   └── tckr/
-│       └── index.html      # TCKR project
-├── blog/
-│   ├── index.html          # Blog listing
-│   ├── building-apercu/
-│   │   └── index.html      # Sample blog post
-│   ├── ai-augmented-audit/
-│   │   └── index.html      # Placeholder post
-│   └── second-brain-finance/
-│       └── index.html      # Placeholder post
-└── README.md               # This file
+│   └── index.html                          # Mission, principles, who's behind it
+├── notes/
+│   ├── index.html                          # Field notes listing
+│   ├── stack-context-is-the-filter/        # Published post
+│   ├── advisory-to-pull-request/           # Placeholder post
+│   └── alerts-agents-can-act-on/           # Placeholder post
+└── README.md
 ```
+
+Static HTML/CSS/JS. No build step, no framework, no dependencies.
 
 ---
 
-## How to Add Content
+## Landing Page Sections
 
-### Adding a New Blog Post
+| Anchor | Section | Job it does |
+|--------|---------|-------------|
+| — | Hero | Positioning + a live-looking example alert (the product's core artifact) |
+| — | The problem | 41 advisories in, 2 alerts out — the noise-to-signal collapse |
+| `#how` | How it works | Four steps: fingerprint → ingest → match & rank → enable action |
+| `#alert` | The unit of work | What every alert carries: sources, ranking, remediation, audit trail |
+| `#agents` | For agents | MCP/CLI surface, structured cases, policy boundaries |
+| `#sources` | Sources | What it reads, and the three "every…" commitments |
+| — | FAQ | The obvious objections, answered directly |
+| `#access` | Early access | Email capture (posts to Substack) |
 
-1. Create a new folder in `/blog/` with your post slug (e.g., `my-new-post`)
-2. Copy an existing post's `index.html` as a template
-3. Update:
-   - `<title>` tag
-   - `<meta name="description">` tag
-   - `<h1>` post title
-   - Post content in the `<article>` section
-4. Add a link to the post in `/blog/index.html`
-5. Optionally add to homepage "Recent Writing" section in `/index.html`
-6. Commit and push to GitHub → Cloudflare auto-deploys
+### Content conventions
 
-### Adding a New Project
-
-1. Create a new folder in `/projects/` with the project slug
-2. Copy an existing project's `index.html` as a template
-3. Update all content (title, description, overview, metadata)
-4. Update the SVG placeholder or add a real image
-5. Add a card for the project in `/projects/index.html`
-6. Update project navigation links (prev/next) in related projects
-7. Commit and push to GitHub
-
-### Embedding Tweets
-
-To embed a tweet on the blog page or in a post:
-
-1. Go to the tweet on twitter.com
-2. Click the three dots menu (•••)
-3. Select "Embed Tweet"
-4. Copy the `<blockquote>` code
-5. Paste it in place of the placeholder divs in `/blog/index.html` or within a post
-6. Uncomment the Twitter widget script at the bottom of the page:
-   ```html
-   <script async src="https://platform.twitter.com/widgets.js"></script>
-   ```
+- **Nothing is claimed without a source.** The example alert and CLI transcript are
+  labelled as illustrative, and use a fictional alert ID (`APC-1184`) and package name.
+  If you swap in real advisories, link the real records — the product's core promise is
+  citation, and the marketing site shouldn't undercut it.
+- **No fabricated metrics.** The metrics row states commitments ("every source is cited")
+  rather than invented numbers. Replace with real figures once they exist.
 
 ---
 
@@ -123,110 +61,85 @@ To embed a tweet on the blog page or in a post:
 
 ### Colors
 
-| Name | Hex | Usage |
-|------|-----|-------|
-| Background Primary | `#FAFAF9` | Main background |
-| Background Secondary | `#F5F5F4` | Cards, sections |
-| Background Tertiary | `#E7E5E4` | Subtle backgrounds |
-| Text Primary | `#1C1917` | Headings, body |
-| Text Secondary | `#78716C` | Subtext, descriptions |
-| Text Tertiary | `#A8A29E` | Muted text, dates |
-| Accent | `#292524` | Buttons, emphasis |
-| Border | `#D6D3D1` | Borders, dividers |
+| Token | Hex | Usage |
+|-------|-----|-------|
+| `--color-bg-primary` | `#FAFAF9` | Main background |
+| `--color-bg-secondary` | `#F5F5F4` | Tinted sections, cards |
+| `--color-text-primary` | `#1C1917` | Headings, body |
+| `--color-text-secondary` | `#78716C` | Subtext |
+| `--color-text-tertiary` | `#A8A29E` | Muted labels, dates |
+| `--color-ink` | `#1C1917` | Dark console/product surfaces |
+| `--color-ink-text` | `#E7E5E4` | Text on ink |
+| `--color-signal` | `#B45309` | The single accent — signal amber |
+| `--color-signal-bright` | `#F59E0B` | Accent on dark surfaces |
+| `--sev-critical` / `--sev-high` / `--sev-moderate` / `--sev-low` | | Alert severity badges |
+
+One accent only. Amber is reserved for "this is signal" — matched chips, step numbers,
+severity, agent actions. Don't spend it on decoration.
 
 ### Typography
 
-- **Headings:** Instrument Serif (serif)
-- **Body:** DM Sans (sans-serif)
+- **Display:** Instrument Serif — headlines only
+- **Body:** DM Sans
+- **Mono:** JetBrains Mono — chips, alert metadata, code, anything that should read as
+  machine output
 
-### Spacing Scale
+### Key components
 
-The site uses CSS custom properties for consistent spacing:
-- `--space-xs`: 0.5rem
-- `--space-sm`: 0.75rem
-- `--space-md`: 1rem
-- `--space-lg`: 1.5rem
-- `--space-xl`: 2rem
-- `--space-2xl`: 3rem
-- `--space-3xl`: 4rem
-- `--space-4xl`: 6rem
-- `--space-5xl`: 8rem
+- `.console` / `.console__bar` — dark product surface with a title bar
+- `.alert` — the alert case file (severity, rationale, matched stack, diff, sources, actions)
+- `.chip` / `.chip--match` / `.chip--ink` — tech-stack fingerprint pills
+- `.compare` — the noise → signal before/after
+- `.steps`, `.feature-grid`, `.source-grid`, `.metrics`, `.faq`
+- `.section--ink` — dark section wrapper that recolors headings, text, and buttons
 
----
-
-## Customization
-
-### Changing Colors
-
-Edit the CSS variables at the top of `/css/style.css`:
-
-```css
-:root {
-  --color-bg-primary: #FAFAF9;
-  --color-text-primary: #1C1917;
-  /* etc... */
-}
-```
-
-### Changing Fonts
-
-1. Update the Google Fonts link in each HTML file's `<head>`
-2. Update the font-family variables in `/css/style.css`
-
-### Adding Dark Mode
-
-The CSS already includes dark mode variables (commented). To enable:
-1. Add a toggle button to the header
-2. Add JavaScript to toggle a class on `<body>`
-3. Use CSS to swap color variables when dark mode is active
+Spacing uses the `--space-*` scale; type uses fluid `clamp()` sizes. Both are defined at
+the top of `css/style.css`.
 
 ---
 
-## Technical Notes
+## Editing
 
-### No Build Step Required
+### Changing the example alert
 
-This is a static HTML/CSS/JS site. No npm, no build process, no framework. Just files served directly.
+The alert lives inline in `index.html` under the hero. Keep the
+`.console__caption` disclaimer if the content stays fictional; remove it only when the
+example is a real, correctly-cited advisory.
 
-### Performance
+### Adding a note
 
-- Google Fonts are preconnected for faster loading
-- CSS is minimal and specific
-- JavaScript is vanilla and lightweight
-- Animations use CSS transforms (GPU accelerated)
+1. Create a folder under `/notes/` with the post slug
+2. Copy `notes/stack-context-is-the-filter/index.html` as the template
+3. Update `<title>`, `<meta name="description">`, Open Graph tags, `<h1>`, and body
+4. Add it to the listing in `/notes/index.html`
 
-### SEO Basics Included
+### Email capture
 
-- Semantic HTML structure
-- Meta descriptions on all pages
-- Open Graph tags for social sharing
-- Proper heading hierarchy
-
-### Mobile Responsive
-
-All pages are fully responsive. The navigation converts to a slide-out menu on screens under 768px.
+All forms submit to `https://apercuai.substack.com/subscribe` via GET, carrying the
+`email` field, opening in a new tab. To switch providers, update the `action` on the
+`.signup-form` in `index.html` and the `.newsletter__form` blocks in `/about/` and
+`/notes/`.
 
 ---
 
-## Deployment Checklist
+## Deployment
 
-Before going live:
+Cloudflare Pages, connected to this repository:
 
-- [ ] Update all `@roundsquarre` references if you get a new X handle
-- [ ] Verify Substack URL is correct (`apercuai.substack.com`)
-- [ ] Replace tweet embed placeholders with real tweets (optional)
-- [ ] Write real content for placeholder blog posts
-- [ ] Test on mobile device
-- [ ] Test all navigation links
+- **Build command:** (none)
+- **Build output directory:** `/`
+- **Production branch:** `main`
 
----
-
-## Support
-
-For questions or help with the site, you can:
-- Start a new Claude conversation and share this README for context
-- Reference the site structure above when asking for changes
+Pushes to the production branch deploy automatically. Custom domain `apercu.ai` is
+configured under the project's **Custom domains** tab.
 
 ---
 
-Built with care by Claude for Julius @ Aperçu.
+## Checklist Before Launch
+
+- [ ] Confirm the X handle (`@roundsquarre`) and Substack URL are current
+- [ ] Decide whether the example alert stays illustrative or becomes a real cited advisory
+- [ ] Replace the commitment metrics with real numbers when there's a real deployment
+- [ ] Write the two placeholder notes, or unlink them from `/notes/index.html`
+- [ ] Add a proper OG image (`og:image`) for link previews
+- [ ] Test on a real mobile device — nav drawer, alert card overflow, FAQ toggles

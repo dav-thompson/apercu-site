@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack context is the filter — Aperçu</title>
+  <meta name="description" content="Security intelligence has never been scarce. Relevance has. Why knowing exactly what you run is the only filter that turns a firehose into a decision.">
+
+  <meta property="og:title" content="Stack context is the filter">
+  <meta property="og:description" content="Security intelligence has never been scarce. Relevance has.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231C1917'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23F59E0B' stroke-width='2'/><circle cx='16' cy='16' r='2.5' fill='%23F59E0B'/></svg>">
+
+  <!-- Reveal-on-scroll needs JS; without it, show everything immediately -->
+  <noscript>
+    <style>
+      .fade-in, .stagger-children > *, .hero__title, .hero__subtitle,
+      .hero__cta, .hero__note, .hero__visual {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1C1917"/>
+          <circle cx="16" cy="16" r="7" fill="none" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="16" cy="16" r="2.5" fill="#F59E0B"/>
+        </svg>
+        aperçu
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav">
+        <a href="/#how" class="nav__link">How it works</a>
+        <a href="/#agents" class="nav__link">For agents</a>
+        <a href="/notes/" class="nav__link">Notes</a>
+        <a href="/about/" class="nav__link">About</a>
+        <a href="/#access" class="nav__link nav__link--cta">Get early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="header-spacer"></div>
+
+  <main>
+    <header class="post-header">
+      <div class="container">
+        <h1 class="post-header__title">Stack context is the filter</h1>
+        <p class="post-header__meta">July 2026 · 6 min read</p>
+      </div>
+    </header>
+
+    <article class="post-content">
+      <div class="container container--narrow">
+
+        <p>
+          Every team I've worked with has the same security intelligence problem, and it
+          is never a shortage of intelligence. The advisories arrive. The bulletins
+          arrive. Somebody forwards the disclosure thread. The feeds are free, abundant,
+          and completely undifferentiated.
+        </p>
+
+        <p>
+          What's missing is the one thing no public feed can supply: whether any of it
+          touches the software you actually run.
+        </p>
+
+        <h2>The math that makes this unworkable</h2>
+
+        <p>
+          Take a normal week. A few hundred new records across the databases and
+          ecosystems a mid-sized product depends on. A competent engineer can triage
+          maybe a few dozen properly — read the advisory, check the version range, find
+          out whether the vulnerable function is on a path anything reaches, decide.
+        </p>
+
+        <p>
+          So teams do the rational thing and stop reading. They set a severity threshold,
+          watch only criticals, and accept that the filter is crude. The trouble is that
+          crude filters fail in both directions at once: a critical in a transitive
+          package you never call is noise, and a moderate on a config that faces the
+          internet is the one that ends up in the incident review.
+        </p>
+
+        <blockquote>
+          Severity is a property of the vulnerability. Risk is a property of your
+          deployment. Most tooling reports the first and lets you guess the second.
+        </blockquote>
+
+        <h2>What context actually means</h2>
+
+        <p>
+          "Context" gets used loosely, so it's worth being concrete. For a signal to be
+          filtered honestly, four questions have to be answered against real evidence
+          from your own systems:
+        </p>
+
+        <ul>
+          <li><strong>Do you run it?</strong> Not "is it in the ecosystem" — is it in your lockfile, your image, your infrastructure definition?</li>
+          <li><strong>Do you run the affected version?</strong> Ranges are where most false positives live.</li>
+          <li><strong>Is the vulnerable path reachable?</strong> A dependency you import but never call into is a different risk from one your request handler sits on.</li>
+          <li><strong>Is it exposed?</strong> Reachable from the internet, from an authenticated user, or only from a developer's laptop?</li>
+        </ul>
+
+        <p>
+          Answer those four and a hundred records collapse into two or three. That
+          collapse is the entire product. Everything else aperçu does — the drafted fix,
+          the citation trail, the agent interface — is downstream of getting the filter
+          right.
+        </p>
+
+        <h2>Why the suppressed items still matter</h2>
+
+        <p>
+          A filter you can't inspect is just a smaller feed you trust for no reason. The
+          first version of aperçu quietly dropped what didn't match, and it felt great
+          until the obvious question arrived: how do you know it isn't hiding something?
+        </p>
+
+        <p>
+          So suppression became a first-class output. Every signal that doesn't reach you
+          is kept with the reason it was dropped — wrong ecosystem, version already past,
+          path not reachable, component not deployed. A quiet week becomes something you
+          can demonstrate rather than something you hope for, and when the filter is
+          wrong, you can find out by looking instead of by incident.
+        </p>
+
+        <h2>The agent changes the requirements</h2>
+
+        <p>
+          There's a second reason this got urgent. Teams now ship with coding agents that
+          touch dependencies and infrastructure directly. An agent given a raw advisory
+          feed will do exactly what an overwhelmed human does — pattern-match on severity
+          and act on the wrong things, only faster and at greater volume.
+        </p>
+
+        <p>
+          An agent given a filtered, cited, stack-matched case with an explicit policy
+          boundary does something useful: it drafts the specific change, attaches the
+          evidence, and stops where you told it to stop. Same intelligence, completely
+          different outcome, and the difference is entirely in how the input was shaped.
+        </p>
+
+        <h2>What we're building toward</h2>
+
+        <p>
+          Aperçu is a harness in the plainest sense: something you wrap around your stack
+          that keeps running when nobody is watching. Understand what you run. Read what
+          the world published. Decide what genuinely reaches you. Put a next step in
+          somebody's hands — a person's or an agent's — with the sources attached.
+        </p>
+
+        <p>
+          The name means a glimpse: the flash of understanding where a thing suddenly
+          resolves. That's the target. Not more intelligence. Less of it, correctly aimed.
+        </p>
+
+        <footer class="post-footer">
+          <div class="newsletter">
+            <h3 class="newsletter__title">Follow the build</h3>
+            <p class="newsletter__description">
+              Notes on stack-aware security intel, roughly when there's something worth
+              saying.
+            </p>
+            <form class="newsletter__form" action="https://apercuai.substack.com/subscribe" method="get" target="_blank" rel="noopener">
+              <label class="visually-hidden" for="post-email">Email address</label>
+              <input type="email" id="post-email" name="email" class="newsletter__input" placeholder="you@company.com" required>
+              <button type="submit" class="btn btn--primary">Subscribe</button>
+            </form>
+          </div>
+
+          <p class="mt-2xl">
+            <a href="/notes/" class="link-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate(180deg);">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+              All notes
+            </a>
+          </p>
+        </footer>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — security intel, tuned to your stack</span>
+
+      <div class="footer__links">
+        <a href="/about/" class="footer__link">About</a>
+        <a href="/notes/" class="footer__link">Notes</a>
+        <a href="https://twitter.com/roundsquarre" target="_blank" rel="noopener" class="footer__link" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="#" class="back-to-top">↑ Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>

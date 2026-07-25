@@ -3,237 +3,633 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aperçu — Insight at the intersection of finance, security, and technology</title>
-  <meta name="description" content="Julius builds at the intersection of finance, security, and AI. Exploring how technology can responsibly transform the way we work.">
-  
+  <title>Aperçu — Security intel, tuned to your stack</title>
+  <meta name="description" content="Aperçu is a security intel harness customized to your tech stack. It turns noisy public signals into source-backed alerts, recommended remediations, and action your team and its agents can take.">
+
   <!-- Open Graph -->
-  <meta property="og:title" content="Aperçu — Insight at the intersection">
-  <meta property="og:description" content="Julius builds at the intersection of finance, security, and AI. Exploring how technology can responsibly transform the way we work.">
+  <meta property="og:title" content="Aperçu — Security intel, tuned to your stack">
+  <meta property="og:description" content="A security intel harness customized to your tech stack. Noisy public signals in, source-backed alerts and remediations out — for your team and its agents.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://apercu.ai">
-  
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
-  
+
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>a</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231C1917'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23F59E0B' stroke-width='2'/><circle cx='16' cy='16' r='2.5' fill='%23F59E0B'/></svg>">
+
+  <!-- Reveal-on-scroll needs JS; without it, show everything immediately -->
+  <noscript>
+    <style>
+      .fade-in, .stagger-children > *, .hero__title, .hero__subtitle,
+      .hero__cta, .hero__note, .hero__visual {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 <body>
-  
+
   <!-- Header -->
   <header class="header">
     <div class="container header__inner">
-      <a href="/" class="logo">aperçu</a>
-      
-      <button class="nav-toggle" aria-label="Toggle navigation">
+      <a href="/" class="logo">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#1C1917"/>
+          <circle cx="16" cy="16" r="7" fill="none" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="16" cy="16" r="2.5" fill="#F59E0B"/>
+        </svg>
+        aperçu
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
       </button>
-      
+
       <nav class="nav">
-        <a href="/projects/" class="nav__link">Projects</a>
-        <a href="/blog/" class="nav__link">Blog</a>
-        <a href="/about/" class="nav__link">About</a>
-        <a href="https://twitter.com/roundsquarre" target="_blank" rel="noopener" class="nav__link nav__link--icon" aria-label="Follow on X">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
+        <a href="#how" class="nav__link">How it works</a>
+        <a href="#alert" class="nav__link">The alert</a>
+        <a href="#agents" class="nav__link">For agents</a>
+        <a href="#sources" class="nav__link">Sources</a>
+        <a href="/notes/" class="nav__link">Notes</a>
+        <a href="#access" class="nav__link nav__link--cta">Get early access</a>
       </nav>
     </div>
   </header>
-  
+
   <div class="header-spacer"></div>
-  
+
   <main>
-    <!-- Hero Section -->
+    <!-- ═══════════════ Hero ═══════════════ -->
     <section class="hero">
       <div class="container">
-        <div class="hero__content">
-          <h1 class="hero__title">
-            Insight at the intersection<br>
-            of finance, security,<br>
-            and technology.
-          </h1>
-          <p class="hero__subtitle">
-            I'm Julius, a CPA and CISA exploring how AI can responsibly 
-            transform the way we work. Currently building in public.
-          </p>
-          <div class="hero__cta">
-            <a href="/about/" class="link-arrow">
-              Read my story
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
+        <div class="hero__grid">
+          <div class="hero__content">
+            <span class="eyebrow eyebrow--signal">Security intel harness</span>
+            <h1 class="hero__title">
+              Most security news<br>
+              isn't about <em>you</em>.
+            </h1>
+            <p class="hero__subtitle">
+              Aperçu learns your actual tech stack, then reads the firehose of public
+              security signal on your behalf — so your team and your agents see only
+              what genuinely puts you at risk, with sources attached and a fix already
+              drafted.
+            </p>
+            <div class="hero__cta">
+              <a href="#access" class="btn btn--primary btn--lg">Get early access</a>
+              <a href="#how" class="btn btn--secondary btn--lg">See how it works</a>
+            </div>
+            <p class="hero__note">Read-only by default · Bring your own repos · No agent acts without your rules</p>
+          </div>
+
+          <div class="hero__visual">
+            <div class="console">
+              <div class="console__bar">
+                <div class="console__dots"><span></span><span></span><span></span></div>
+                <span class="console__label">apercu · alerts · acme-platform</span>
+              </div>
+              <div class="console__body">
+                <article class="alert">
+                  <div class="alert__head">
+                    <span class="sev sev--high">High</span>
+                    <span class="alert__id">APC-1184</span>
+                    <span class="alert__time">2m ago</span>
+                  </div>
+
+                  <h2 class="alert__title">
+                    Unsafe deserialization in the job-queue library your workers run in production
+                  </h2>
+
+                  <div class="alert__block">
+                    <div class="alert__label">Why this one matters to you</div>
+                    <p class="alert__text">
+                      You run the affected minor version in <em>services/worker</em>, and the
+                      vulnerable path is reachable — your queue accepts payloads from an
+                      internet-facing endpoint. <em>3 of 41</em> advisories today touch your stack.
+                      This is the only one that reaches production.
+                    </p>
+                  </div>
+
+                  <div class="alert__block">
+                    <div class="alert__label">Matched against your stack</div>
+                    <div class="stack-strip">
+                      <span class="chip chip--match"><span class="chip__dot"></span>worker@2.4.1</span>
+                      <span class="chip chip--ink">node 20</span>
+                      <span class="chip chip--ink">postgres 16</span>
+                      <span class="chip chip--ink">redis</span>
+                      <span class="chip chip--ink">aws ecs</span>
+                    </div>
+                  </div>
+
+                  <div class="alert__block">
+                    <div class="alert__label">Recommended remediation</div>
+                    <div class="diff">
+<div class="ctx">  package.json</div><div class="del">- "job-queue": "^2.4.1"</div><div class="add">+ "job-queue": "^2.6.0"</div><div class="ctx">  # no breaking changes in your call sites (4 checked)</div>
+                    </div>
+                  </div>
+
+                  <div class="alert__block">
+                    <div class="alert__label">Sources</div>
+                    <div class="alert__sources">
+                      <span class="source-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/></svg>
+                        National vuln DB
+                      </span>
+                      <span class="source-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>
+                        Ecosystem advisory
+                      </span>
+                      <span class="source-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></svg>
+                        Maintainer commit
+                      </span>
+                      <span class="source-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        Maintainer thread
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="alert__actions">
+                    <span class="action action--primary">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12M18 9v12M6 21a3 3 0 100-6 3 3 0 000 6zM18 9a3 3 0 100-6 3 3 0 000 6z"/><path d="M18 9a9 9 0 01-9 9"/></svg>
+                      Open PR
+                    </span>
+                    <span class="action">File ticket</span>
+                    <span class="action">Hand to agent</span>
+                    <span class="action">Snooze · not reachable</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <p class="console__caption">Illustrative example. Alert IDs, versions, and paths are fictional.</p>
           </div>
         </div>
       </div>
     </section>
-    
-    <!-- Selected Projects -->
-    <section class="section section--sm">
+
+    <!-- ═══════════════ The problem ═══════════════ -->
+    <section class="section section--sm section--tint">
       <div class="container">
-        <header class="section-header">
-          <span class="section-header__title">Selected Projects</span>
-          <a href="/projects/" class="link-arrow">
-            View all
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </header>
-        
-        <div class="projects-grid fade-in">
-          <!-- Project 1: Fun(d) -->
-          <a href="/projects/fund/" class="project-card">
-            <div class="project-card__image">
-              <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="250" fill="#E7E5E4"/>
-                <circle cx="120" cy="125" r="60" fill="#D6D3D1"/>
-                <circle cx="200" cy="125" r="60" fill="#A8A29E" fill-opacity="0.6"/>
-                <circle cx="280" cy="125" r="60" fill="#78716C" fill-opacity="0.4"/>
-                <rect x="100" y="180" width="200" height="4" fill="#292524" fill-opacity="0.2"/>
-              </svg>
-            </div>
-            <div class="project-card__content">
-              <h3 class="project-card__title">Fun(d)</h3>
-              <p class="project-card__description">
-                A framework for funding life, adventure, and finances — all at once.
-              </p>
-              <div class="project-card__meta">
-                <span class="project-card__tag">Book / Framework</span>
-                <span>In Progress</span>
-              </div>
-            </div>
-          </a>
-          
-          <!-- Project 2: Clawdbot -->
-          <a href="/projects/clawdbot/" class="project-card">
-            <div class="project-card__image">
-              <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="250" fill="#E7E5E4"/>
-                <rect x="140" y="70" width="120" height="110" rx="8" fill="#D6D3D1"/>
-                <circle cx="175" cy="110" r="12" fill="#78716C"/>
-                <circle cx="225" cy="110" r="12" fill="#78716C"/>
-                <rect x="165" y="140" width="70" height="8" rx="4" fill="#A8A29E"/>
-                <rect x="160" y="180" width="8" height="30" fill="#D6D3D1"/>
-                <rect x="232" y="180" width="8" height="30" fill="#D6D3D1"/>
-              </svg>
-            </div>
-            <div class="project-card__content">
-              <h3 class="project-card__title">Clawdbot</h3>
-              <p class="project-card__description">
-                Deploying a personal AI assistant and coworker for augmented work.
-              </p>
-              <div class="project-card__meta">
-                <span class="project-card__tag">AI Tool</span>
-                <span>In Progress</span>
-              </div>
-            </div>
-          </a>
-          
-          <!-- Project 3: TCKR -->
-          <a href="/projects/tckr/" class="project-card">
-            <div class="project-card__image">
-              <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="400" height="250" fill="#E7E5E4"/>
-                <path d="M80 180 L140 120 L180 150 L240 80 L300 110 L340 60" stroke="#78716C" stroke-width="3" fill="none"/>
-                <circle cx="140" cy="120" r="6" fill="#292524"/>
-                <circle cx="180" cy="150" r="6" fill="#292524"/>
-                <circle cx="240" cy="80" r="6" fill="#292524"/>
-                <circle cx="300" cy="110" r="6" fill="#292524"/>
-                <rect x="80" y="190" width="260" height="2" fill="#D6D3D1"/>
-                <rect x="80" y="60" width="2" height="132" fill="#D6D3D1"/>
-              </svg>
-            </div>
-            <div class="project-card__content">
-              <h3 class="project-card__title">TCKR</h3>
-              <p class="project-card__description">
-                Investment thesis generation for busy investors — actionable output.
-              </p>
-              <div class="project-card__meta">
-                <span class="project-card__tag">Custom GPT</span>
-                <span>In Progress</span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-    
-    <!-- Recent Writing -->
-    <section class="section section--sm">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-header__title">Recent Writing</span>
-          <a href="/blog/" class="link-arrow">
-            Read all
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </header>
-        
-        <div class="posts-list fade-in">
-          <a href="/blog/building-apercu/" class="post-item">
-            <span class="post-item__title">Building Aperçu: Why I'm documenting my work in public</span>
-            <span class="post-item__date">Jan 2025</span>
-          </a>
-          <a href="/blog/ai-augmented-audit/" class="post-item">
-            <span class="post-item__title">AI-Augmented Audit: My experiments with Claude for control testing</span>
-            <span class="post-item__date">Jan 2025</span>
-          </a>
-          <a href="/blog/second-brain-finance/" class="post-item">
-            <span class="post-item__title">Building a second brain for finance professionals</span>
-            <span class="post-item__date">Dec 2024</span>
-          </a>
-        </div>
-      </div>
-    </section>
-    
-    <!-- Newsletter -->
-    <section class="section">
-      <div class="container">
-        <div class="newsletter fade-in">
-          <h2 class="newsletter__title">Get insights delivered</h2>
-          <p class="newsletter__description">
-            Weekly thoughts on AI, audit, and working smarter. No spam, unsubscribe anytime.
+        <div class="section-intro">
+          <span class="eyebrow">The problem</span>
+          <h2>The feed isn't the problem. The filter is.</h2>
+          <p>
+            Public security signal is abundant and free. What nobody has is the
+            context to say which of it applies to <em>this</em> codebase, running
+            <em>these</em> versions, on <em>that</em> infrastructure — and what to do about it
+            before the next standup.
           </p>
-          <form class="newsletter__form" action="https://apercuai.substack.com/subscribe" method="get" target="_blank">
-            <input type="email" name="email" class="newsletter__input" placeholder="your@email.com" required>
-            <button type="submit" class="btn btn--primary">Subscribe</button>
+        </div>
+
+        <div class="compare fade-in">
+          <div class="compare__col">
+            <div class="compare__label">Today · 41 advisories</div>
+            <ul class="noise-list">
+              <li class="is-muted">ecosystem you don't use</li>
+              <li class="is-muted">version you already passed</li>
+              <li class="is-kept">reachable in services/worker</li>
+              <li class="is-muted">dev-only dependency</li>
+              <li class="is-muted">vendor product not deployed</li>
+              <li class="is-kept">exposed config in your IaC</li>
+              <li class="is-muted">theoretical, no exploit path</li>
+              <li class="is-muted">duplicate of yesterday's</li>
+            </ul>
+          </div>
+
+          <div class="compare__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 12h16M14 6l6 6-6 6"/>
+            </svg>
+          </div>
+
+          <div class="compare__col compare__col--out">
+            <div class="compare__label">After aperçu · 2 alerts</div>
+            <ul class="noise-list">
+              <li class="is-kept">High · deserialization reachable from public endpoint</li>
+              <li class="is-kept">Moderate · storage bucket policy drifted open</li>
+            </ul>
+            <p class="text-sm mt-lg">
+              Each one carries the sources it came from, why it matched your stack,
+              and a remediation you can review, hand to an agent, or reject.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ How it works ═══════════════ -->
+    <section class="section section--ink" id="how">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow eyebrow--signal">How it works</span>
+          <h2>A harness, not another dashboard.</h2>
+          <p>
+            Aperçu wraps your stack in a loop that runs whether or not anyone is
+            watching: understand what you run, read what the world published, decide
+            what reaches you, and put a next step in your hands.
+          </p>
+        </div>
+
+        <div class="steps stagger-children fade-in">
+          <div class="step">
+            <div class="step__num">01</div>
+            <h3 class="step__title">Fingerprint the stack</h3>
+            <p class="step__text">
+              Point aperçu at your repos, lockfiles, containers, and infrastructure
+              definitions. It builds a living inventory — packages, versions, services,
+              cloud primitives, and how they're actually wired together.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step__num">02</div>
+            <h3 class="step__title">Ingest the signal</h3>
+            <p class="step__text">
+              Advisory databases, ecosystem feeds, vendor bulletins, maintainer commits
+              and release notes, and credible public research — continuously pulled and
+              normalized into one shape.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step__num">03</div>
+            <h3 class="step__title">Match and rank</h3>
+            <p class="step__text">
+              Every signal is tested against your inventory: do you run it, do you run
+              the affected version, is the vulnerable path reachable, and is it exposed?
+              Everything that fails those tests is suppressed, with its reasoning kept.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step__num">04</div>
+            <h3 class="step__title">Enable action</h3>
+            <p class="step__text">
+              What survives arrives as an alert with sources, a plain-language rationale,
+              and a drafted remediation — ready to become a pull request, a ticket, or a
+              task your coding agent can pick up.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ What an alert carries ═══════════════ -->
+    <section class="section" id="alert">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">The unit of work</span>
+          <h2>Every alert has to earn the interrupt.</h2>
+          <p>
+            An aperçu alert is not a link to a CVE page. It's a small, complete case
+            file: what happened, why it reaches you specifically, what the sources
+            actually say, and the smallest change that resolves it.
+          </p>
+        </div>
+
+        <div class="feature-grid stagger-children fade-in">
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3l8 4v5c0 5-3.4 8.6-8 9-4.6-.4-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+            <h3 class="feature__title">Source-backed, always</h3>
+            <p class="feature__text">
+              Every claim links to the primary record it came from — advisory, commit,
+              bulletin, or thread. If aperçu can't cite it, aperçu doesn't assert it.
+            </p>
+          </div>
+
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+            </svg>
+            <h3 class="feature__title">Stack-aware ranking</h3>
+            <p class="feature__text">
+              Severity is scored against your deployment, not the abstract worst case.
+              A critical in a package you import but never reach ranks below a moderate
+              on your edge.
+            </p>
+          </div>
+
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/>
+            </svg>
+            <h3 class="feature__title">Remediation, drafted</h3>
+            <p class="feature__text">
+              A concrete change — version bump, config edit, policy tightening — checked
+              against your call sites, with the blast radius named before you touch it.
+            </p>
+          </div>
+
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 12h4l3 8 4-16 3 8h4"/>
+            </svg>
+            <h3 class="feature__title">Suppression you can audit</h3>
+            <p class="feature__text">
+              The 39 things aperçu filtered out aren't deleted. Each carries the reason
+              it was dropped, so a quiet week is evidence rather than a hope.
+            </p>
+          </div>
+
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/>
+            </svg>
+            <h3 class="feature__title">Plain-language rationale</h3>
+            <p class="feature__text">
+              Written so an engineer, a founder, and an auditor read the same alert and
+              reach the same conclusion — no severity theater, no vendor adjectives.
+            </p>
+          </div>
+
+          <div class="feature">
+            <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3v18M5 8l7-5 7 5v8l-7 5-7-5z"/>
+            </svg>
+            <h3 class="feature__title">A record that holds up</h3>
+            <p class="feature__text">
+              What you were told, when, on what evidence, and what you decided — kept as
+              a trail you can hand to a customer, a board, or an assessor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ For agents ═══════════════ -->
+    <section class="section section--ink" id="agents">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow eyebrow--signal">Built for AI-enabled teams</span>
+            <h2>Your agents need context, not another feed.</h2>
+            <p>
+              If your team ships with coding agents, they're already touching
+              dependencies, infrastructure, and config. Aperçu gives them the same
+              stack-aware picture your engineers get — structured, cited, and bounded
+              by rules you set.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Alerts served as structured, machine-readable cases — sources, matched components, and proposed change as first-class fields.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>An MCP server and a CLI, so the agent in your editor and the one in your pipeline read from the same source of truth.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Policy at the boundary: what an agent may draft, what it may open, and what always stops at a human.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Read-only until you say otherwise. Write access is opt-in, per repo, per action.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="console">
+              <div class="console__bar">
+                <div class="console__dots"><span></span><span></span><span></span></div>
+                <span class="console__label">agent session</span>
+              </div>
+              <div class="console__body">
+                <div class="code">
+<div><span class="c"># the agent asks aperçu what actually matters</span></div>
+<div><span class="k">$</span> apercu alerts <span class="p">--reachable --since 24h</span></div>
+<div>&nbsp;</div>
+<div><span class="p">APC-1184</span>  high      job-queue@2.4.1   services/worker</div>
+<div><span class="p">APC-1187</span>  moderate  storage-policy    infra/prod.tf</div>
+<div>&nbsp;</div>
+<div><span class="c"># pull the full case, sources included</span></div>
+<div><span class="k">$</span> apercu show <span class="s">APC-1184</span> <span class="p">--json</span></div>
+<div>&nbsp;</div>
+<div><span class="p">{</span></div>
+<div>  <span class="s">"severity_for_you"</span>: <span class="s">"high"</span>,</div>
+<div>  <span class="s">"reachable"</span>: <span class="k">true</span>,</div>
+<div>  <span class="s">"matched"</span>: [<span class="s">"services/worker"</span>],</div>
+<div>  <span class="s">"sources"</span>: [<span class="s">"nvd"</span>, <span class="s">"ghsa"</span>, <span class="s">"commit"</span>],</div>
+<div>  <span class="s">"remediation"</span>: <span class="s">"bump ^2.6.0"</span>,</div>
+<div>  <span class="s">"policy"</span>: <span class="s">"agent_may_open_pr"</span></div>
+<div><span class="p">}</span></div>
+<div>&nbsp;</div>
+<div><span class="c"># and acts inside the rules you set</span></div>
+<div><span class="k">$</span> apercu act <span class="s">APC-1184</span> <span class="p">--open-pr</span></div>
+<div><span class="s">→ opened #482 · awaiting human review</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="console__caption">Interface shown for illustration; commands are representative.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ Sources ═══════════════ -->
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">What it reads</span>
+          <h2>Public signal, read properly.</h2>
+          <p>
+            Aperçu doesn't invent intelligence. It reads what is already published —
+            widely, continuously, and with an eye on your inventory — then does the
+            correlation nobody has time to do by hand.
+          </p>
+        </div>
+
+        <div class="source-grid fade-in">
+          <div class="source-cell">
+            <div class="source-cell__name">National vulnerability databases</div>
+            <div class="source-cell__kind">CVE records · CVSS · CPE</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Ecosystem advisories</div>
+            <div class="source-cell__kind">npm · PyPI · Go · crates · Maven</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Vendor bulletins</div>
+            <div class="source-cell__kind">cloud · database · runtime</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Maintainer activity</div>
+            <div class="source-cell__kind">commits · releases · issues</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Exploit &amp; exposure catalogs</div>
+            <div class="source-cell__kind">known-exploited · PoC activity</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Credible public research</div>
+            <div class="source-cell__kind">disclosures · writeups</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Your own inventory</div>
+            <div class="source-cell__kind">lockfiles · images · IaC</div>
+          </div>
+          <div class="source-cell">
+            <div class="source-cell__name">Your own history</div>
+            <div class="source-cell__kind">decisions · suppressions</div>
+          </div>
+        </div>
+
+        <div class="metrics mt-3xl fade-in">
+          <div class="metric">
+            <div class="metric__value">Every source</div>
+            <p class="metric__label">cited on the alert it produced — no unattributed claims</p>
+          </div>
+          <div class="metric">
+            <div class="metric__value">Every drop</div>
+            <p class="metric__label">recorded with the reason it didn't reach you</p>
+          </div>
+          <div class="metric">
+            <div class="metric__value">Every action</div>
+            <p class="metric__label">bounded by policy, whether taken by a person or an agent</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FAQ ═══════════════ -->
+    <section class="section section--tint">
+      <div class="container container--narrow">
+        <div class="section-intro">
+          <span class="eyebrow">Questions</span>
+          <h2>The obvious objections.</h2>
+        </div>
+
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Isn't this just a scanner?</summary>
+            <div class="faq__answer">
+              <p>
+                A scanner tells you what's in your dependency tree. Aperçu starts from the
+                outside world — everything being published about software like yours — and
+                works inward to the small set that reaches your deployment. The inventory is
+                the filter, not the product. That's also why aperçu covers things a
+                dependency scan never sees: vendor bulletins, infrastructure exposure,
+                and disclosures that never become a package advisory.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary>Will it fix things without asking me?</summary>
+            <div class="faq__answer">
+              <p>
+                No. Aperçu is read-only until you grant write access, and write access is
+                scoped per repository and per action. The default posture for an agent is to
+                draft — open a pull request, file a ticket, prepare a change — and stop at a
+                human. Anything broader is a rule you write deliberately.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary>How do I know it isn't hiding something real?</summary>
+            <div class="faq__answer">
+              <p>
+                Suppression is visible. Everything aperçu decided not to show you stays
+                queryable with the reason attached — wrong ecosystem, version already past,
+                path not reachable, component not deployed. You can audit the filter, disagree
+                with it, and tune it. A quiet week should be something you can prove, not
+                something you have to trust.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary>What does aperçu need access to?</summary>
+            <div class="faq__answer">
+              <p>
+                Enough to know what you run: dependency manifests and lockfiles, container
+                definitions, and infrastructure-as-code. It does not need your application
+                data, your customer data, or your secrets — and the inventory it builds is
+                yours to export or delete.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary>Does it replace a security team?</summary>
+            <div class="faq__answer">
+              <p>
+                It replaces the part of the job that is reading, correlating, and discarding —
+                the hours before the judgment. The judgment stays with your people. For teams
+                without a dedicated security function, aperçu is the thing that makes the
+                absence survivable.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq__item">
+            <summary>Who is it for?</summary>
+            <div class="faq__answer">
+              <p>
+                Teams shipping real software with more surface area than headcount —
+                especially ones where AI agents are already writing and deploying code. If
+                nobody on your team has time to read a hundred advisories a week, you're
+                the audience.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CTA ═══════════════ -->
+    <section class="section section--ink" id="access">
+      <div class="container">
+        <div class="cta-band fade-in">
+          <span class="eyebrow eyebrow--signal">Early access</span>
+          <h2>Point it at your stack.</h2>
+          <p>
+            Aperçu is in private development. Leave an address and we'll be in touch when
+            there's something real to put in your hands — a first inventory, a first week
+            of alerts, and the honest count of what it filtered out.
+          </p>
+          <form class="signup-form" action="https://apercuai.substack.com/subscribe" method="get" target="_blank" rel="noopener">
+            <label class="visually-hidden" for="access-email">Work email</label>
+            <input type="email" id="access-email" name="email" class="signup-form__input" placeholder="you@company.com" required>
+            <button type="submit" class="btn btn--primary">Request access</button>
           </form>
+          <p class="form-note">No spam, no drip sequence. Unsubscribe in one click.</p>
         </div>
       </div>
     </section>
   </main>
-  
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="footer__copyright">© <span class="current-year">2025</span> Aperçu</span>
-      
+      <span class="footer__copyright">© <span class="current-year">2026</span> Aperçu — security intel, tuned to your stack</span>
+
       <div class="footer__links">
+        <a href="/about/" class="footer__link">About</a>
+        <a href="/notes/" class="footer__link">Notes</a>
         <a href="https://twitter.com/roundsquarre" target="_blank" rel="noopener" class="footer__link" aria-label="X (Twitter)">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
         </a>
-        <a href="https://apercuai.substack.com" target="_blank" rel="noopener" class="footer__link">Substack</a>
-        <a href="#" class="back-to-top">
-          ↑ Top
-        </a>
+        <a href="#" class="back-to-top">↑ Top</a>
       </div>
     </div>
   </footer>
-  
+
   <script src="js/main.js"></script>
 </body>
 </html>
